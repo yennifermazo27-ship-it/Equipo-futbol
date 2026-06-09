@@ -5,7 +5,7 @@ import lombok.Data;
 
 @Entity
 @Data
-public class entrenamiento {
+public class Entrenamiento {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,5 +25,5 @@ public class entrenamiento {
 
     @ManyToOne
     @JoinColumn(name = "jugador_id")
-    private jugador jugador;
+    private Jugador jugador;
 }

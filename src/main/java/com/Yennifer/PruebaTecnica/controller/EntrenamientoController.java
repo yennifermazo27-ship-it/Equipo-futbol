@@ -1,10 +1,10 @@
 package com.Yennifer.PruebaTecnica.controller;
 
-import com.Yennifer.PruebaTecnica.dto.entrenamiento_request;
-import com.Yennifer.PruebaTecnica.dto.jugador_response;
-import com.Yennifer.PruebaTecnica.dto.mensaje_response;
-import com.Yennifer.PruebaTecnica.entity.entrenamiento;
-import com.Yennifer.PruebaTecnica.service.entrenamiento_service;
+import com.Yennifer.PruebaTecnica.dto.EntrenamientoRequest;
+import com.Yennifer.PruebaTecnica.dto.JugadorResponse;
+import com.Yennifer.PruebaTecnica.dto.MensajeResponse;
+import com.Yennifer.PruebaTecnica.entity.Entrenamiento;
+import com.Yennifer.PruebaTecnica.service.EntrenamientoService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -13,14 +13,14 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/entrenamientos")
-public class entrenamiento_controller {
+public class EntrenamientoController {
 
     @Autowired
-    private entrenamiento_service entrenamientoService;
+    private EntrenamientoService entrenamientoService;
 
     @PostMapping
-    public entrenamiento guardar(
-            @RequestBody entrenamiento_request request){
+    public Entrenamiento guardar(
+            @RequestBody EntrenamientoRequest request){
 
         return entrenamientoService
                 .guardarEntrenamiento(request);
@@ -31,7 +31,7 @@ public class entrenamiento_controller {
 
         try {
 
-            List<jugador_response> titulares =
+            List<JugadorResponse> titulares =
                     entrenamientoService
                             .obtenerTitulares();
 
@@ -39,8 +39,8 @@ public class entrenamiento_controller {
 
         } catch (RuntimeException e){
 
-            mensaje_response mensaje =
-                    new mensaje_response();
+            MensajeResponse mensaje =
+                    new MensajeResponse();
 
             mensaje.setMensaje(
                     "no hay suficiente informacion para generar el equipo titular");

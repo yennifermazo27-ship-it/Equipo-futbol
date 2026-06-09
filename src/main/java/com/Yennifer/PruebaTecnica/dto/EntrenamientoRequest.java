@@ -3,7 +3,7 @@ package com.Yennifer.PruebaTecnica.dto;
 import lombok.Data;
 
 @Data
-public class entrenamiento_request {
+public class EntrenamientoRequest {
 
     private Long jugadorId;
 

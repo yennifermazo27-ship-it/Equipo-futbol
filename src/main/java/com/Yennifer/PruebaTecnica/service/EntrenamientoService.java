@@ -1,29 +1,29 @@
 package com.Yennifer.PruebaTecnica.service;
 
-import com.Yennifer.PruebaTecnica.dto.entrenamiento_request;
-import com.Yennifer.PruebaTecnica.dto.jugador_response;
-import com.Yennifer.PruebaTecnica.entity.entrenamiento;
-import com.Yennifer.PruebaTecnica.entity.jugador;
-import com.Yennifer.PruebaTecnica.repository.entrenamiento_repository;
-import com.Yennifer.PruebaTecnica.repository.jugador_repository;
+import com.Yennifer.PruebaTecnica.dto.EntrenamientoRequest;
+import com.Yennifer.PruebaTecnica.dto.JugadorResponse;
+import com.Yennifer.PruebaTecnica.entity.Entrenamiento;
+import com.Yennifer.PruebaTecnica.entity.Jugador;
+import com.Yennifer.PruebaTecnica.repository.EntrenamientoRepository;
+import com.Yennifer.PruebaTecnica.repository.JugadorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
 
 @Service
-public class entrenamiento_service {
+public class EntrenamientoService {
 
     @Autowired
-    private entrenamiento_repository entrenamientoRepository;
+    private EntrenamientoRepository entrenamientoRepository;
 
     @Autowired
-    private jugador_repository jugadorRepository;
+    private JugadorRepository JugadorRepository;
 
-    public entrenamiento guardarEntrenamiento(
-            entrenamiento_request request) {
+    public Entrenamiento guardarEntrenamiento(
+            EntrenamientoRequest request) {
 
-        jugador jugador = jugadorRepository
+        Jugador jugador = JugadorRepository
                 .findById(request.getJugadorId())
                 .orElseThrow(() -> new RuntimeException("jugador no encontrado"));
 
@@ -31,7 +31,7 @@ public class entrenamiento_service {
                 (request.getVelocidad() * 0.3) +
                 (request.getPases() * 0.5);
 
-        entrenamiento entrenamiento = new entrenamiento();
+        Entrenamiento entrenamiento = new Entrenamiento();
 
         entrenamiento.setSemana(request.getSemana());
         entrenamiento.setNumeroEntrenamiento(
@@ -48,13 +48,13 @@ public class entrenamiento_service {
         return entrenamientoRepository.save(entrenamiento);
     }
 
-    public List<jugador_response> obtenerTitulares() {
+    public List<JugadorResponse> obtenerTitulares() {
 
-        List<entrenamiento> entrenamientos = entrenamientoRepository.findAll();
+        List<Entrenamiento> entrenamientos = entrenamientoRepository.findAll();
 
         Set<Integer> sesiones = new HashSet<>();
 
-        for (entrenamiento e : entrenamientos) {
+        for (Entrenamiento e : entrenamientos) {
             sesiones.add(e.getNumeroEntrenamiento());
         }
 
@@ -63,13 +63,13 @@ public class entrenamiento_service {
                     "no hay suficiente informacion");
         }
 
-        List<jugador_response> titulares = new ArrayList<>();
+        List<JugadorResponse> titulares = new ArrayList<>();
 
-        List<jugador> jugadores = jugadorRepository.findAll();
+        List<Jugador> jugadores = JugadorRepository.findAll();
 
-        for (jugador j : jugadores) {
+        for (Jugador j : jugadores) {
 
-            List<entrenamiento> lista = entrenamientoRepository.findByJugadorId(j.getId());
+            List<Entrenamiento> lista = entrenamientoRepository.findByJugadorId(j.getId());
 
             if (lista.isEmpty()) {
                 continue;
@@ -77,13 +77,13 @@ public class entrenamiento_service {
 
             double suma = 0;
 
-            for (entrenamiento e : lista) {
+            for (Entrenamiento e : lista) {
                 suma += e.getResultado();
             }
 
             double promedio = suma / lista.size();
 
-            jugador_response response = new jugador_response();
+            JugadorResponse response = new JugadorResponse();
 
             response.setNombre(j.getNombre());
             response.setPuntaje(promedio);

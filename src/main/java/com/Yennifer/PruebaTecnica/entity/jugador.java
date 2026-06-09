@@ -5,7 +5,7 @@ import lombok.Data;
 
 @Entity
 @Data
-public class jugador {
+public class Jugador {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
